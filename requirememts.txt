@@ -1,0 +1,6 @@
+Flask
+xgboost-cpu
+scikit-learn
+numpy
+scipy
+gunicorn
