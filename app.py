@@ -347,36 +347,42 @@ h1,h2,h3,.display{font-family:'Sora','DM Sans',sans-serif}
 .dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1px);background-size:26px 26px;
   mask-image:radial-gradient(ellipse at 30% 0%,#000 5%,transparent 65%)}
 
-.wrap{max-width:1240px;margin:0 auto;padding:26px 22px 70px}
-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:30px;gap:12px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:12px;font-family:'Sora';font-weight:700;font-size:1.15rem}
+.wrap{max-width:1560px;margin:0 auto;padding:22px 26px 60px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;font-family:'Sora','DM Sans',system-ui,sans-serif;font-weight:700;font-size:1.15rem}
 .logo{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-size:1.15rem;
   background:linear-gradient(135deg,var(--teal),var(--blue));box-shadow:0 8px 28px rgba(45,226,192,.35)}
 .pill{font-size:.78rem;color:var(--muted);border:1px solid var(--line);padding:6px 12px;border-radius:99px;background:var(--panel);backdrop-filter:blur(8px);display:flex;gap:8px;align-items:center}
 .live{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 rgba(45,226,192,.7);animation:ping 2s infinite}
 @keyframes ping{70%{box-shadow:0 0 0 9px rgba(45,226,192,0)}100%{box-shadow:0 0 0 0 rgba(45,226,192,0)}}
 
-.hero{max-width:780px;margin-bottom:26px}
-.hero h1{font-size:clamp(2rem,4.6vw,3.3rem);line-height:1.08;letter-spacing:-.03em}
+/* compact hero: headline left, example chips right */
+.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:18px 40px;flex-wrap:wrap;margin-bottom:20px}
+.hero h1{font-size:clamp(1.7rem,3.2vw,2.6rem);line-height:1.08;letter-spacing:-.03em}
 .grad{background:linear-gradient(100deg,var(--teal),var(--blue) 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{margin-top:12px;color:var(--muted);font-size:1.02rem;max-width:620px}
-.presets{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
+.hero p{margin-top:8px;color:var(--muted);font-size:.98rem;max-width:600px}
+.presets{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .presets>span{font-size:.8rem;color:var(--muted)}
 .chip-btn{cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--text);padding:8px 15px;border-radius:99px;
   font:inherit;font-size:.85rem;transition:.2s}
 .chip-btn:hover{transform:translateY(-2px);border-color:var(--teal);box-shadow:0 8px 22px rgba(45,226,192,.18)}
 
-.layout{display:grid;grid-template-columns:1fr 410px;gap:24px;align-items:start}
-@media(max-width:1000px){.layout{grid-template-columns:1fr}}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px;backdrop-filter:blur(16px);margin-bottom:18px;animation:rise .6s both}
-.card:nth-child(2){animation-delay:.08s}.card:nth-child(3){animation-delay:.16s}
+/* horizontal bands: results row on top, inputs row underneath */
+.band-row{display:grid;grid-template-columns:1.05fr .8fr 1.25fr .96fr;gap:18px;margin-bottom:18px;align-items:stretch}
+@media(max-width:1239px){.band-row{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){.band-row{grid-template-columns:1fr}}
+.form-row{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+@media(max-width:1100px){.form-row{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){.form-row{grid-template-columns:1fr}}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px 22px;backdrop-filter:blur(16px);animation:rise .6s both}
+.band-row .card:nth-child(2){animation-delay:.06s}.band-row .card:nth-child(3){animation-delay:.12s}.band-row .card:nth-child(4){animation-delay:.18s}
+.form-row .card:nth-child(2){animation-delay:.08s}.form-row .card:nth-child(3){animation-delay:.16s}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .card-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
 .ico{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:1.25rem;background:linear-gradient(135deg,rgba(45,226,192,.2),rgba(77,163,255,.18));border:1px solid var(--line)}
 .card-head h3{font-size:1.05rem}.card-head small{color:var(--muted);font-size:.8rem}
-.fields{display:grid;grid-template-columns:repeat(2,1fr);gap:20px 24px}
-@media(max-width:660px){.fields{grid-template-columns:1fr}}
-.field.wide{grid-column:1/-1}
+.fields{display:grid;grid-template-columns:1fr;gap:18px}
 .field>label{display:flex;justify-content:space-between;align-items:baseline;font-size:.8rem;color:var(--muted);margin-bottom:9px;font-weight:500}
 .field>label output{color:var(--text);font-weight:600;font-variant-numeric:tabular-nums}
 .hint{font-size:.74rem;color:var(--muted);margin-top:7px}
@@ -398,41 +404,39 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;bac
 .seg button{border:0;padding:8px 22px;border-radius:10px}
 .seg button.on{color:#04120f;font-weight:600;background:linear-gradient(135deg,var(--teal),#5fd0ff)}
 
-/* result panel */
-.side{position:sticky;top:18px}
-@media(max-width:1000px){.side{position:static}}
-.result{position:relative;overflow:hidden;text-align:center;padding:26px 22px 22px;transition:border-color .5s,box-shadow .5s;border-color:color-mix(in srgb,var(--band) 40%,transparent);
+/* result card (gauge) */
+.result{position:relative;overflow:hidden;text-align:center;padding:22px 20px 20px;transition:border-color .5s,box-shadow .5s;border-color:color-mix(in srgb,var(--band) 40%,transparent);
   box-shadow:0 0 70px color-mix(in srgb,var(--band) 12%,transparent)}
 .result::before{content:"";position:absolute;inset:-35% -20% auto;height:65%;background:radial-gradient(circle,var(--band),transparent 65%);opacity:.18;transition:.6s;pointer-events:none}
 .result.low{--band:var(--low)}.result.mid{--band:var(--mid)}.result.high{--band:var(--high)}
 .eyebrow{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);position:relative}
-.gauge{position:relative;width:260px;margin:14px auto 0}
+.gauge{position:relative;width:min(250px,100%);margin:10px auto 0}
 .gauge svg{display:block;width:100%;height:auto;overflow:visible}
 .needle{transform-origin:120px 120px;transition:transform 1.1s cubic-bezier(.2,.9,.25,1.15);transform:rotate(0deg)}
-.pct{font-family:'Sora';font-size:2.5rem;font-weight:700;line-height:1;margin-top:-8px;font-variant-numeric:tabular-nums;position:relative}
+.pct{font-family:'Sora','DM Sans',system-ui,sans-serif;font-size:2.4rem;font-weight:700;line-height:1;margin-top:-8px;font-variant-numeric:tabular-nums;position:relative}
 .pct small{font-size:1rem;color:var(--muted);font-weight:500}
 .sub{color:var(--muted);font-size:.8rem;margin-top:4px;position:relative}
-.band{display:inline-block;margin-top:14px;padding:7px 16px;border-radius:99px;font-weight:600;font-size:.92rem;position:relative;
+.band{display:inline-block;margin-top:12px;padding:7px 16px;border-radius:99px;font-weight:600;font-size:.92rem;position:relative;
   color:var(--band);background:color-mix(in srgb,var(--band) 14%,transparent);border:1px solid color-mix(in srgb,var(--band) 40%,transparent)}
-.tag{color:var(--muted);font-size:.88rem;margin:10px auto 0;max-width:300px;position:relative}
-.decision{margin-top:10px;font-size:.78rem;color:var(--muted);position:relative}
+.tag{color:var(--muted);font-size:.86rem;margin:9px auto 0;max-width:300px;position:relative}
+.decision{margin-top:8px;font-size:.78rem;color:var(--muted);position:relative}
 .decision b{color:var(--text)}
-.scale{display:flex;justify-content:space-between;font-size:.68rem;color:var(--muted);margin:2px 14px 0}
+.scale{display:flex;justify-content:space-between;font-size:.68rem;color:var(--muted);margin:2px 12px 0;position:relative}
 .busy .pct{opacity:.55}
 
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px;position:relative}
-.stat{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:11px 8px}
-.stat span{display:block;font-size:.68rem;color:var(--muted);letter-spacing:.04em}
-.stat b{display:block;font-family:'Sora';font-size:.98rem;margin-top:3px;font-variant-numeric:tabular-nums}
-
-.btns{display:flex;gap:10px;margin-top:16px;position:relative}
+/* loan cost card */
+.stack{display:grid;gap:10px;margin-top:14px}
+.stat{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:13px 15px}
+.stat span{font-size:.7rem;color:var(--muted);letter-spacing:.06em}
+.stat b{font-family:'Sora','DM Sans',system-ui,sans-serif;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.btns{display:flex;flex-direction:column;gap:10px;margin-top:14px}
 .btns button{flex:1;cursor:pointer;padding:11px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--text);font:inherit;font-size:.85rem;transition:.2s}
 .btns button:hover{background:var(--panel);border-color:var(--teal)}
-.err{color:var(--high);font-size:.84rem;margin-top:12px;min-height:1.2em;position:relative}
+.err{color:var(--high);font-size:.84rem;margin-top:10px;min-height:1.2em}
 
 .drivers h4,.global h4{font-size:.95rem}
 .drivers p,.global p{font-size:.76rem;color:var(--muted);margin:3px 0 12px}
-.drv{display:grid;grid-template-columns:128px 1fr 54px;gap:10px;align-items:center;font-size:.78rem;margin-top:10px}
+.drv{display:grid;grid-template-columns:118px 1fr 48px;gap:10px;align-items:center;font-size:.78rem;margin-top:11px}
 .drv .name{line-height:1.25}.drv .name small{display:block;color:var(--muted);font-size:.7rem}
 .dbar{position:relative;height:8px;border-radius:99px;background:rgba(255,255,255,.07)}
 .dbar::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:rgba(255,255,255,.25)}
@@ -440,12 +444,12 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;bac
 .dbar i.up{left:50%;background:var(--high)}.dbar i.down{right:50%;background:var(--low)}
 .drv .val{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
 .drv .val.up{color:var(--high)}.drv .val.down{color:var(--low)}
-.legend{display:flex;justify-content:space-between;font-size:.68rem;color:var(--muted);margin:0 54px 0 138px}
-.grow{margin-top:9px}
+.legend{display:flex;justify-content:space-between;font-size:.68rem;color:var(--muted);margin:10px 48px 0 128px}
+.grow{margin-top:10px}
 .grow .row{display:flex;justify-content:space-between;font-size:.78rem;margin-bottom:5px}
 .meter{height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
 .meter i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--blue))}
-footer{margin-top:34px;text-align:center;color:var(--muted);font-size:.76rem}
+footer{margin-top:30px;text-align:center;color:var(--muted);font-size:.76rem}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -459,53 +463,57 @@ footer{margin-top:34px;text-align:center;color:var(--muted);font-size:.76rem}
   </header>
 
   <section class="hero">
-    <h1>See the <span class="grad">default risk</span> before the loan is signed.</h1>
-    <p>Move any slider and the score updates instantly. The model estimates the chance this applicant defaults, and shows which factors push the risk up or down.</p>
+    <div>
+      <h1>See the <span class="grad">default risk</span> before the loan is signed.</h1>
+      <p>Move any slider and the score updates instantly, with the factors behind it.</p>
+    </div>
     <div class="presets" id="presets"><span>Try an example:</span></div>
   </section>
 
-  <div class="layout">
-    <main id="form"></main>
+  <!-- Row 1: results -->
+  <section class="band-row">
+    <div class="card result low" id="result">
+      <div class="eyebrow">Default probability</div>
+      <div class="gauge"><svg viewBox="0 0 240 135" id="gsvg"></svg></div>
+      <div class="scale"><span>0%</span><span>10%</span><span>25%</span><span>60%+</span></div>
+      <div class="pct" id="pct">--<small>%</small></div>
+      <div class="sub">chance of default</div>
+      <div class="band" id="band">Scoring…</div>
+      <div class="tag" id="tag">Adjust the application to see its risk.</div>
+      <div class="decision" id="decision"></div>
+    </div>
 
-    <aside class="side">
-      <div class="card result low" id="result">
-        <div class="eyebrow">Default probability</div>
-        <div class="gauge">
-          <svg viewBox="0 0 240 135" id="gsvg"></svg>
-        </div>
-        <div class="scale"><span>0%</span><span>10%</span><span>25%</span><span>60%+</span></div>
-        <div class="pct" id="pct">--<small>%</small></div>
-        <div class="sub">chance of default</div>
-        <div class="band" id="band">Scoring…</div>
-        <div class="tag" id="tag">Adjust the application to see its risk.</div>
-        <div class="decision" id="decision"></div>
-
-        <div class="stats">
-          <div class="stat"><span>MONTHLY EMI</span><b id="emi">--</b></div>
-          <div class="stat"><span>TOTAL INTEREST</span><b id="int">--</b></div>
-          <div class="stat"><span>TOTAL REPAID</span><b id="tot">--</b></div>
-        </div>
-        <div class="btns">
-          <button id="random">🎲 Surprise me</button>
-          <button id="reset">↺ Reset</button>
-        </div>
-        <div class="err" id="err"></div>
+    <div class="card costs">
+      <div class="eyebrow">Loan cost</div>
+      <div class="stack">
+        <div class="stat"><span>MONTHLY EMI</span><b id="emi">--</b></div>
+        <div class="stat"><span>TOTAL INTEREST</span><b id="int">--</b></div>
+        <div class="stat"><span>TOTAL REPAID</span><b id="tot">--</b></div>
       </div>
-
-      <div class="card drivers">
-        <h4>Why this score?</h4>
-        <p>How much each factor pushes the default probability, in percentage points.</p>
-        <div id="drivers"></div>
-        <div class="legend"><span>← lowers risk</span><span>raises risk →</span></div>
+      <div class="btns">
+        <button id="random">🎲 Surprise me</button>
+        <button id="reset">↺ Reset</button>
       </div>
+      <div class="err" id="err"></div>
+    </div>
 
-      <div class="card global">
-        <h4>What the model weighs most overall</h4>
-        <p>Feature importance across the whole trained model.</p>
-        <div id="global"></div>
-      </div>
-    </aside>
-  </div>
+    <div class="card drivers">
+      <h4>Why this score?</h4>
+      <p>How much each factor pushes the default probability, in percentage points.</p>
+      <div id="drivers"></div>
+      <div class="legend"><span>← lowers risk</span><span>raises risk →</span></div>
+    </div>
+
+    <div class="card global">
+      <h4>What the model weighs most</h4>
+      <p>Feature importance across the whole trained model.</p>
+      <div id="global"></div>
+    </div>
+  </section>
+
+  <!-- Row 2: inputs side by side -->
+  <main class="form-row" id="form"></main>
+
   <footer>Built with Flask + XGBoost · A statistical estimate, not a lending decision or financial advice.</footer>
 </div>
 
